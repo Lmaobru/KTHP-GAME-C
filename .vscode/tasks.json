@@ -18,7 +18,7 @@
                 "args": [
                     "RAYLIB_PATH=C:/raylib/raylib",
                     "PROJECT_NAME=${fileBasenameNoExtension}",
-                    "OBJS=*.c background/*.c nhanvat/*.c audio/*.c",
+                    "OBJS=*.c background/*.c nhanvat/*.c audio/*.c logic/*.c",
                     "BUILD_MODE=DEBUG"
                 ],
             },

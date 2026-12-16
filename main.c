@@ -2,22 +2,17 @@
 #include "background/background.h"
 #include "nhanvat/player.h"
 #include "audio/xuliamthanh.h"
+#include "logic/jump.h"
 #include <stdio.h>
+
+
 
 int main(void)
 {
     
     InitWindow(576, 324, "Game");
 
-    float sum_volume = 0.0000f;
-
-    float bien_dem = 0;
-    float *b = &bien_dem;
-
-
-    float *p = &sum_volume;
-    float k;
-    float *c = &k;
+   
 
 
     Texture2D bg = LoadTexture("C:/my game raylib/resources/background/back.png");
@@ -37,6 +32,9 @@ int main(void)
     mb mb2; 
 
     animation ani1; 
+
+    svl nhay = {0};
+    
   
     hamkhoitao(&mb2);
     hamkhoitao2(&ani1);
@@ -46,16 +44,7 @@ int main(void)
     while (!WindowShouldClose())
     {   
 
-        if(*b <= (float)5.0f/GetFrameTime()){
-        *b += 1;
-        *c = *b;
-        *p += GetMic();
-        }
-
-        if(*c / 60 >= 5){
-            *p = *p * 10;
-            *c -= 1;
-        }
+        INIT(&nhay);
         
 
         updateback(bg,&mb2, &toado);
@@ -74,27 +63,17 @@ int main(void)
         platform(plf, &mb2);
 
         
-        DrawText(TextFormat("Volume: %.4f", *p), 20, 20, 20, RED);
-        DrawText(TextFormat("Volume2: %.4f", *b / GetFPS()), 250, 20, 20, RED);
+        DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
+        DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
 
-        if(*b / 60 >= 5 && *p - 250 >= 0){
-            CHAYPHAI(playerchay, &ani1, &mb2, 6, 0);
-            *p -= 1;
-            
-        }
-        else if(*b / 60 >= 5 && *p - 250 < 0   && *p >= 1 && ani1.y <= 70 ){
-            CHAYPHAI(playerchay, &ani1, &mb2, 6, 1);
-            *p -= 1;
-        }
-        else if(*p <= 1 && ani1.y <= 70){
-            CHAYPHAI(playerchay, &ani1, &mb2, 6, 1);
-        }
-        else if(IsKeyDown(KEY_LEFT)){
+        if(IsKeyDown(KEY_LEFT)){
             CHAYTRAI(playerchaytrai, &ani1, &mb2, 10);
         }
-        else{
+        else if(!JUMP(&nhay, playerchay, &ani1, &mb2)){
             DUNGYEN(player, &ani1, &mb2,10);
         }
+          
+    
 
         
        
