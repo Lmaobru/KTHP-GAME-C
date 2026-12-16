@@ -47,7 +47,7 @@ void CHAYPHAI(Texture bg, animation *ani1, mb *mb2, int soluongsprite,float *a){
      }
      
      Rectangle sourceRec = {ani1->trangthai, 0.0f, (float)bg.width / soluongsprite, (float)bg.height};
-     Rectangle destRec = {(ani1->x)*mb2->tile, ani1->y*mb2->tile, 210*mb2->tile, 270*mb2->tile};
+     Rectangle destRec = {(ani1->x)*mb2->tile, ani1->y*mb2->tile, 350*mb2->tile, 270*mb2->tile};
      Vector2 origin = {0.0f, 0.0f};
 
      DrawTexturePro(bg, sourceRec, destRec, origin, 0.0f, WHITE);
