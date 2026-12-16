@@ -77,10 +77,14 @@ int main(void)
         DrawText(TextFormat("Volume: %.4f", *p), 20, 20, 20, RED);
         DrawText(TextFormat("Volume2: %.4f", *b / GetFPS()), 250, 20, 20, RED);
 
-        if(*b / 60 >= 5 && *p > 1){
-            CHAYPHAI(playerchay, &ani1, &mb2, 6, p);
+        if(*b / 60 >= 5 && *p - 250 >= 0){
+            CHAYPHAI(playerchay, &ani1, &mb2, 6, 0);
             *p -= 1;
             
+        }
+        else if(*b / 60 >= 5 && *p - 250 < 0   && *p >= 1 && ani1.y <= 70 ){
+            CHAYPHAI(playerchay, &ani1, &mb2, 6, 1);
+            *p -= 1;
         }
         else if(IsKeyDown(KEY_LEFT)){
             CHAYTRAI(playerchaytrai, &ani1, &mb2, 10);
