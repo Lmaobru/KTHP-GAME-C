@@ -86,6 +86,9 @@ int main(void)
             CHAYPHAI(playerchay, &ani1, &mb2, 6, 1);
             *p -= 1;
         }
+        else if(*p <= 1 && ani1.y <= 70){
+            CHAYPHAI(playerchay, &ani1, &mb2, 6, 1);
+        }
         else if(IsKeyDown(KEY_LEFT)){
             CHAYTRAI(playerchaytrai, &ani1, &mb2, 10);
         }
