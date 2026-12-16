@@ -43,7 +43,7 @@ void CHAYPHAI(Texture bg, animation *ani1, mb *mb2, int soluongsprite,float *a){
      (void)a;
      if(ani1->x*mb2->tile < GetScreenWidth() - ((float)bg.width / 10)*mb2->tile - 50*mb2->tile){
           ani1->x += 1.0000f ;
-          ani1->y -= 0.3000f;
+          ani1->y -= 0.2000f;
      }
      
      Rectangle sourceRec = {ani1->trangthai, 0.0f, (float)bg.width / soluongsprite, (float)bg.height};
