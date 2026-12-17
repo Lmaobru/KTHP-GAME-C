@@ -47,12 +47,16 @@ int main(void)
     hamkhoitao(&mb2);
     hamkhoitao2(&ani1);
 
+
     
    
     config();
 
     while (!WindowShouldClose())
     {   
+        
+        Rectangle ButtonReplay = { 258.0f*mb2.tile, 132.0f*mb2.tile, 60.0f*mb2.tile, 30.0f*mb2.tile };
+        
         cc1.x = ((float)GetScreenWidth() / 2.0f) - 288.f*mb2.tile;
         cc1.y = ((float)GetScreenHeight() / 2.0f) -95.f*mb2.tile;
         Camera2D camera = { 0 };
@@ -74,6 +78,7 @@ int main(void)
         BeginDrawing();
         ClearBackground(BLACK);
         Background_all(bg, bg2, &mb2, &toado);
+        
      BeginMode2D(camera);
         
         
@@ -85,11 +90,16 @@ int main(void)
          if(!JUMP(&nhay, playerchay, &ani1, &mb2)){
             DUNGYEN(player, &ani1, &mb2,10);
         }
+        
      EndMode2D();
+
+        end(nhay , mb2, ani1, ButtonReplay );
+        
         DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
         DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
         DrawText(TextFormat("toa do y: %.4f",  ani1.y), 650, 20, 20, RED);
         DrawText(TextFormat("toa do x: %.4f",  ani1.x), 850, 20, 20, RED);
+       
     
 
         
