@@ -4,7 +4,7 @@
 #include <math.h>
 void hamkhoitao2(animation *ani1){
 
-     ani1->biendem = 0;
+     ani1->biendem = 1;
      ani1->thoigian = 0;
      ani1->trangthai = 0.0f;
      ani1->x = 0.0f;
@@ -41,15 +41,15 @@ void DUNGYEN(Texture bg, animation *ani1, mb *mb2, int soluongsprite){
 
 void CHAYPHAI(Texture bg, animation *ani1, mb *mb2, int soluongsprite,int a){
      
-     if(ani1->x*mb2->tile < GetScreenWidth() - ((float)bg.width / 10)*mb2->tile - 50*mb2->tile && a == 0){
+     if( a == 0){
           ani1->y -= 0.8000f;
           ani1->x += 1.0000f;
      }
-     else if(ani1->x*mb2->tile < GetScreenWidth() - ((float)bg.width / 10)*mb2->tile - 50*mb2->tile && a == 1){
+     else if( a == 1){
           ani1->y += 0.8000f;
           ani1->x += 1.0000f;
      }
-     Rectangle sourceRec = {ani1->trangthai, 0.0f, (float)bg.width / soluongsprite, (float)bg.height};
+     Rectangle sourceRec = {ani1->trangthai, 0.0f, (float)bg.width / 6, (float)bg.height};
      Rectangle destRec = {(ani1->x)*mb2->tile, ani1->y*mb2->tile, 350*mb2->tile, 270*mb2->tile};
      Vector2 origin = {0.0f, 0.0f};
 
@@ -64,11 +64,11 @@ void CHAYPHAI(Texture bg, animation *ani1, mb *mb2, int soluongsprite,int a){
 
         }
 
-        if(ani1->biendem == soluongsprite){
-             ani1->biendem = 0;
+        if(ani1->biendem == 3){
+             ani1->biendem = 1;
         }
 
-        ani1->trangthai = ani1->biendem * ((float)bg.width / soluongsprite);
+        ani1->trangthai = ani1->biendem * ((float)bg.width / 6);
      
 }
 

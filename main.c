@@ -5,6 +5,12 @@
 #include "logic/jump.h"
 #include <stdio.h>
 
+struct cop_camera{
+    float x;
+    float y;
+}; 
+typedef struct cop_camera cc;
+
 
 
 int main(void)
@@ -33,6 +39,8 @@ int main(void)
 
     animation ani1; 
 
+    cc cc1;
+
     svl nhay = {0};
     
   
@@ -45,9 +53,11 @@ int main(void)
 
     while (!WindowShouldClose())
     {   
+        cc1.x = ((float)GetScreenWidth() / 2.0f) - 288.f*mb2.tile;
+        cc1.y = ((float)GetScreenHeight() / 2.0f) -95.f*mb2.tile;
         Camera2D camera = { 0 };
         camera.target = (Vector2){ mb2.tile*( ani1.x), mb2.tile*(ani1.y) }; // Điểm camera nhìn vào
-        camera.offset = (Vector2){ (float)GetScreenWidth() / 2.0f, (float)GetScreenHeight() / 2.0f };       // Đưa target vào chính giữa màn hình
+        camera.offset = (Vector2){ cc1.x, cc1.y };       // Đưa target vào chính giữa màn hình
         camera.rotation = 0.0f;
         camera.zoom = 1.0f; // 1.0f = bình thường, 2.0f = phóng to gấp đôi
 
@@ -63,8 +73,9 @@ int main(void)
 
         BeginDrawing();
         ClearBackground(BLACK);
-    BeginMode2D(camera);
         Background_all(bg, bg2, &mb2, &toado);
+     BeginMode2D(camera);
+        
         
         
         platform(plf, &mb2);
@@ -75,9 +86,10 @@ int main(void)
             DUNGYEN(player, &ani1, &mb2,10);
         }
      EndMode2D();
-       DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
+        DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
         DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
         DrawText(TextFormat("toa do y: %.4f",  ani1.y), 650, 20, 20, RED);
+        DrawText(TextFormat("toa do x: %.4f",  ani1.x), 850, 20, 20, RED);
     
 
         
