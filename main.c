@@ -38,11 +38,18 @@ int main(void)
   
     hamkhoitao(&mb2);
     hamkhoitao2(&ani1);
+
+    
    
     config();
 
     while (!WindowShouldClose())
     {   
+        Camera2D camera = { 0 };
+        camera.target = (Vector2){ mb2.tile*( ani1.x), mb2.tile*(ani1.y) }; // Điểm camera nhìn vào
+        camera.offset = (Vector2){ (float)GetScreenWidth() / 2.0f, (float)GetScreenHeight() / 2.0f };       // Đưa target vào chính giữa màn hình
+        camera.rotation = 0.0f;
+        camera.zoom = 1.0f; // 1.0f = bình thường, 2.0f = phóng to gấp đôi
 
         INIT(&nhay);
         
@@ -56,23 +63,21 @@ int main(void)
 
         BeginDrawing();
         ClearBackground(BLACK);
-
+    BeginMode2D(camera);
         Background_all(bg, bg2, &mb2, &toado);
         
         
         platform(plf, &mb2);
 
         
-        DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
-        DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
-
-        if(IsKeyDown(KEY_LEFT)){
-            CHAYTRAI(playerchaytrai, &ani1, &mb2, 10);
-        }
-        else if(!JUMP(&nhay, playerchay, &ani1, &mb2)){
+       
+         if(!JUMP(&nhay, playerchay, &ani1, &mb2)){
             DUNGYEN(player, &ani1, &mb2,10);
         }
-          
+     EndMode2D();
+       DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
+        DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
+        DrawText(TextFormat("toa do y: %.4f",  ani1.y), 650, 20, 20, RED);
     
 
         
