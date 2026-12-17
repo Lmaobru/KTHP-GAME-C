@@ -1,9 +1,20 @@
 #include "raylib.h"
 #include "jump.h"
 
-void end(svl nhay, mb mb2, animation ani1, Rectangle Button_Rep){
-    if(nhay.counter /60 >= 5.00f && ani1.y >= 70.8000f && nhay.sum_volume - 250.000f < 0){
+void end(svl *nhay, mb *mb2, animation *ani1, Rectangle Button_Rep){
+    if(nhay->counter /60 >= 5.00f && ani1->y >= 70.000f && nhay->sum_volume - 250.000f < 0){
         DrawRectangleRec(Button_Rep, BLUE);
-        DrawText("RESET", (268.0f * mb2.tile), (141.0f * mb2.tile), (12.0f * mb2.tile), WHITE);
+        DrawText("RESET", (268.0f * mb2->tile), (141.0f * mb2->tile), (12.0f * mb2->tile), WHITE);
+        DrawText(TextFormat("your score is : %.4f", ani1->x/10),(248.0f * mb2->tile), (181.0f * mb2->tile), (10.0f * mb2->tile), WHITE);
     }
+    if(CheckCollisionPointRec(GetMousePosition(), Button_Rep) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+        *nhay = (svl){0};
+        ani1->biendem = 1;
+        ani1->thoigian = 0;
+        ani1->trangthai = 0.0f;
+        ani1->x = 0.0f;
+        ani1->y = 70.0f;
+
+    }
+
 }

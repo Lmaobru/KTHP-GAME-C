@@ -12,7 +12,7 @@ struct setup_vatli{
 typedef struct setup_vatli svl;
 
 void INIT(svl *nhay);
-void end(svl nhay, mb mb2, animation ani1, Rectangle Button_Rep);
+void end(svl *nhay, mb *mb2, animation *ani1, Rectangle Button_Rep);
 bool JUMP(svl *nhay, Texture playerchay, animation *ani1, mb *mb2 );
 
 #endif

@@ -93,7 +93,7 @@ int main(void)
         
      EndMode2D();
 
-        end(nhay , mb2, ani1, ButtonReplay );
+        end(&nhay , &mb2, &ani1, ButtonReplay );
         
         DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
         DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
