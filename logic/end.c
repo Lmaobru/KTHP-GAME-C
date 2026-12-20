@@ -1,7 +1,7 @@
 #include "raylib.h"
 #include "jump.h"
 
-void end(svl *nhay, mb *mb2, animation *ani1, Rectangle Button_Rep){
+void end(svl *nhay, mb *mb2, animation *ani1, Rectangle Button_Rep, int* a){
     if(nhay->counter /60 >= 5.00f && ani1->y >= 70.000f && nhay->sum_volume - 350.000f < 0){
         ClearBackground(BLACK);
         DrawRectangleRec(Button_Rep, BLUE);
@@ -10,10 +10,11 @@ void end(svl *nhay, mb *mb2, animation *ani1, Rectangle Button_Rep){
         DrawText("Hay noi de nhay",(248.0f * mb2->tile), (181.0f * mb2->tile), (10.0f * mb2->tile), WHITE);
         }
         else{
-        DrawText(TextFormat("your score is: %.4f ", ani1->x / 10),(228.0f * mb2->tile), (181.0f * mb2->tile), (10.0f * mb2->tile), WHITE);
+        DrawText(TextFormat("Cau da giup ong gia noel di duoc: %.4f m ", ani1->x / 10),(210.0f * mb2->tile), (181.0f * mb2->tile), (10.0f * mb2->tile), WHITE);
         }
     }
-    if(CheckCollisionPointRec(GetMousePosition(), Button_Rep) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+    if(CheckCollisionPointRec(GetMousePosition(), Button_Rep) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) ){
+        *a = 1;
         *nhay = (svl){0};
         ani1->biendem = 1;
         ani1->thoigian = 0;

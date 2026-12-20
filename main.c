@@ -23,12 +23,14 @@ int main(void)
 
     Texture2D bg = LoadTexture("C:/my game raylib/resources/background/back.png");
     Texture2D bg2 = LoadTexture("C:/my game raylib/resources/background/back2.png");
-    Texture2D plf = LoadTexture("C:/my game raylib/resources/background/platform.png");
+    Texture2D plf = LoadTexture("C:/my game raylib/resources/background/plf.png");
+
+    Texture2D menu = LoadTexture("C:/my game raylib/resources/background/menu.png");
 
     
 
-    Texture2D player = LoadTexture("C:/my game raylib/resources/background/male_hero_template-idle.png");
-    Texture2D playerchay = LoadTexture("C:/my game raylib/resources/background/male_hero_template-jump.png");
+    Texture2D player = LoadTexture("C:/my game raylib/resources/background/noel1.png");
+    Texture2D playerchay = LoadTexture("C:/my game raylib/resources/background/noel.png");
     //Texture2D playerchaytrai = LoadTexture("C:/my game raylib/resources/background/male_hero_template-run2.png");
 
      SetTargetFPS(60);
@@ -48,7 +50,7 @@ int main(void)
     hamkhoitao2(&ani1);
 
 
-    
+    int trangthai = 1;
    
     config();
 
@@ -65,24 +67,46 @@ int main(void)
         camera.rotation = 0.0f;
         camera.zoom = 0.3f; // 1.0f = bình thường, 2.0f = phóng to gấp đôi
 
-        INIT(&nhay);
-
        
+        
+        
         updateback(bg,&mb2, &toado);
         
-        
-
         
 
 
 
         BeginDrawing();
-        ClearBackground(BLACK);
+        ClearBackground(RAYWHITE);
+        
+     if(trangthai == 1){
+
+        Rectangle sourceRec = {0.0f, 0.0f , (float)menu.width, (float)menu.height};
+        Rectangle destRec = {0.0f ,0.0f, toado.x, toado.y};
+        Vector2 origin = {0.0f, 0.0f};
+
+        DrawTexturePro(menu, sourceRec, destRec, origin, 0.0f, WHITE);
 
        
+        DrawRectangleRec(ButtonReplay, PINK);
+        DrawText("PLAY", (268.0f * mb2.tile), (141.0f * mb2.tile), (12.0f * mb2.tile), WHITE);
+
+         if(CheckCollisionPointRec(GetMousePosition(), ButtonReplay) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
+            trangthai = 2;
+         }
+
+
+        }
+      else if(trangthai == 2){
+
+         
+
+       
+        INIT(&nhay);
+
         Background_all(bg, bg2, &mb2, &toado);
    
-     BeginMode2D(camera);
+        BeginMode2D(camera);
         
         
         
@@ -95,14 +119,26 @@ int main(void)
         }
     
         
-     EndMode2D();
-
-        end(&nhay , &mb2, &ani1, ButtonReplay );
         
+     EndMode2D();
+        if(ani1.y >= 70.000f && nhay.sum_volume - 350.000f < 0 && nhay.counter /60 >= 5.00f){ 
+            trangthai = 3;
+        }
+
+      }
+
+    else if(trangthai == 3){
+
+        end(&nhay , &mb2, &ani1, ButtonReplay, &trangthai );
+        
+      }
+
         DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
         DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
         DrawText(TextFormat("toa do y: %.4f",  ani1.y), 650, 20, 20, RED);
         DrawText(TextFormat("toa do x: %.4f",  ani1.x), 850, 20, 20, RED);
+        DrawText(TextFormat("State: %d", trangthai), 950, 50, 20, BLUE);
+      
        
     
 

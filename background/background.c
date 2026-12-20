@@ -30,7 +30,7 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
         toado->y = (float)bg.height * mb2->tile;
 
         if(mb2->van_toc < Vmax && mb2->dieukien > 10){
-          mb2->van_toc += (mb2->gia_toc*GetFrameTime())*mb2->tile;
+          mb2->van_toc += (mb2->gia_toc*GetFrameTime());
         }
         else if(mb2->van_toc >= Vmax){
            mb2->van_toc = Vmax;
@@ -40,13 +40,13 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
         ToggleFullscreen();
     }
     
-    if(mb2->toadox<= -toado->x){
+    if(mb2->toadox*mb2->tile<= -toado->x){
       
-       mb2->toadox += toado->x;
+       mb2->toadox = mb2->toadox*mb2->tile + toado->x;
     }
-    else{
+  
       mb2->toadox -= mb2->van_toc*GetFrameTime();
-    }
+
 
     mb2->toadox2 = mb2->toadox + toado->x;
 }
@@ -55,7 +55,7 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
  void Background(Texture bg, mb *mb2, Vector2 *toado){
 
         Rectangle sourceRec = {0.0f, 0.0f , (float)bg.width, (float)bg.height};
-        Rectangle destRec = {mb2->toadox ,0.0f, toado->x, toado->y};
+        Rectangle destRec = {mb2->toadox*mb2->tile ,0.0f, toado->x, toado->y};
         Vector2 origin = {0.0f, 0.0f};
 
          DrawTexturePro(bg, sourceRec, destRec, origin, 0.0f, WHITE);
@@ -65,7 +65,7 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
 
  void Background2(Texture bg2, mb *mb2, Vector2 *toado){
        Rectangle sourceRec = {0.0f, 0.0f, (float)bg2.width, (float)bg2.height};
-        Rectangle destRec = {mb2->toadox2, 0.0f, toado->x, toado->y};
+        Rectangle destRec = {mb2->toadox*mb2->tile + toado->x, 0.0f, toado->x, toado->y};
         Vector2 origin = {0.0f, 0.0f};
         
         DrawTexturePro(bg2, sourceRec, destRec, origin, 0.0f, WHITE);
