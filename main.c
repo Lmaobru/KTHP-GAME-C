@@ -79,13 +79,9 @@ int main(void)
         BeginDrawing();
         ClearBackground(BLACK);
 
-        if(ani1.x == 4){
-
-        fixed_bg( bg, &mb2,&toado);
-        }
-        else{
+       
         Background_all(bg, bg2, &mb2, &toado);
-        }
+   
      BeginMode2D(camera);
         
         
@@ -97,6 +93,7 @@ int main(void)
          if(!JUMP(&nhay, playerchay, &ani1, &mb2)){
             DUNGYEN(player, &ani1, &mb2,10);
         }
+    
         
      EndMode2D();
 

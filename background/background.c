@@ -1,8 +1,11 @@
 #include "background.h"
 #include "raylib.h"
 
+
 void hamkhoitao(mb *mb2){
   mb2->toadox = 0.0f;
+  mb2->gia_toc = 10.f;
+  mb2->van_toc = 0.f;
 
   
 
@@ -14,8 +17,8 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
   float laychieudai = (float)GetScreenHeight();
   float xratio = laychieurong / (float)bg.width;
   float yratio = laychieudai / (float)bg.height;
+  float Vmax = 1000.f;
 
-        
         if(xratio > yratio){
           mb2->tile = xratio;
         }
@@ -26,41 +29,33 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
         toado->x = (float)bg.width * mb2->tile;
         toado->y = (float)bg.height * mb2->tile;
 
+        if(mb2->van_toc < Vmax && mb2->dieukien > 10){
+          mb2->van_toc += (mb2->gia_toc*GetFrameTime())*mb2->tile;
+        }
+        else if(mb2->van_toc >= Vmax){
+           mb2->van_toc = Vmax;
+        } 
 
     if (IsKeyPressed(KEY_SPACE)) {
         ToggleFullscreen();
     }
     
-    if(mb2->toadox*mb2->tile <= -toado->x){
+    if(mb2->toadox<= -toado->x){
       
-       mb2->toadox = (mb2->toadox*mb2->tile) + toado->x;
+       mb2->toadox += toado->x;
     }
     else{
-
-    if(IsWindowFullscreen()){
-      mb2->toadox -= 5*GetFrameTime();
-      }
-      else{
-        mb2->toadox -= 5*GetFrameTime();
-      }
-
+      mb2->toadox -= mb2->van_toc*GetFrameTime();
     }
 
-    mb2->toadox2 = mb2->toadox*mb2->tile + toado->x;
-}
-void fixed_bg(Texture bg, mb *mb2, Vector2 *toado){
-        Rectangle sourceRec = {0.0f, 0.0f , (float)bg.width, (float)bg.height};
-        Rectangle destRec = {0.0f ,0.0f, toado->x, toado->y};
-        Vector2 origin = {0.0f, 0.0f};
-
-        DrawTexturePro(bg, sourceRec, destRec, origin, 0.0f, WHITE);
+    mb2->toadox2 = mb2->toadox + toado->x;
 }
 
 
  void Background(Texture bg, mb *mb2, Vector2 *toado){
 
         Rectangle sourceRec = {0.0f, 0.0f , (float)bg.width, (float)bg.height};
-        Rectangle destRec = {mb2->toadox*mb2->tile ,0.0f, toado->x, toado->y};
+        Rectangle destRec = {mb2->toadox ,0.0f, toado->x, toado->y};
         Vector2 origin = {0.0f, 0.0f};
 
          DrawTexturePro(bg, sourceRec, destRec, origin, 0.0f, WHITE);
