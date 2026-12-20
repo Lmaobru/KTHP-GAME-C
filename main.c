@@ -15,14 +15,17 @@ typedef struct cop_camera cc;
 
 int main(void)
 {
-    
+    InitAudioDevice();
     InitWindow(576, 324, "Game");
+
+    Music nhacNen  = LoadMusicStream("C:/my game raylib/resources/music/music2.mp3");
+    PlayMusicStream(nhacNen);
 
    
 
 
     Texture2D bg = LoadTexture("C:/my game raylib/resources/background/back.png");
-    Texture2D bg2 = LoadTexture("C:/my game raylib/resources/background/back2.png");
+    Texture2D bg2 = LoadTexture("C:/my game raylib/resources/background/back1.png");
     Texture2D plf = LoadTexture("C:/my game raylib/resources/background/plf.png");
 
     Texture2D menu = LoadTexture("C:/my game raylib/resources/background/menu.png");
@@ -56,8 +59,12 @@ int main(void)
 
     while (!WindowShouldClose())
     {   
+        updateback(bg,&mb2, &toado);
+
+        UpdateMusicStream(nhacNen);
         
         Rectangle ButtonReplay = { 258.0f*mb2.tile, 132.0f*mb2.tile, 60.0f*mb2.tile, 30.0f*mb2.tile };
+        
         
         cc1.x = ((float)GetScreenWidth() / 2.0f) - 288.f*mb2.tile;
         cc1.y = ((float)GetScreenHeight() / 2.0f);
@@ -70,7 +77,7 @@ int main(void)
        
         
         
-        updateback(bg,&mb2, &toado);
+        
         
         
 
@@ -148,6 +155,8 @@ int main(void)
         EndDrawing();
     }
     void CloseMic(void);
+    UnloadMusicStream(nhacNen);
+    CloseAudioDevice();
     UnloadTexture(bg);
     CloseWindow();
 
