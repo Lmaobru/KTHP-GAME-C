@@ -6,7 +6,8 @@ void hamkhoitao(mb *mb2){
   mb2->toadox = 0.0f;
   mb2->gia_toc = 10.f;
   mb2->van_toc = 0.f;
-
+  mb2->counter = 1;
+  mb2->counter2 = 0;
   
 
 }
@@ -71,6 +72,19 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
         DrawTexturePro(bg2, sourceRec, destRec, origin, 0.0f, WHITE);
 
          
+}
+void Counter(mb* mb2){
+  if(mb2->counter <= 5)
+  {
+     DrawText(TextFormat("%d",mb2->counter),(268.0f * mb2->tile), (141.0f * mb2->tile), (80.0f * mb2->tile), RED);
+  }
+  mb2->counter2 += GetFrameTime();
+  if(mb2->counter2 >= 1){
+     mb2->counter ++;
+     mb2->counter2 = 0;
+  }
+  
+  
 }
 
 void Background_all(Texture bg, Texture bg2, mb *mb2, Vector2 *toado){

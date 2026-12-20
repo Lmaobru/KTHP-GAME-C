@@ -19,6 +19,7 @@ int main(void)
     InitWindow(576, 324, "Game");
 
     Music nhacNen  = LoadMusicStream("C:/my game raylib/resources/music/music2.mp3");
+    SetMusicVolume(nhacNen, 0.2f);
     PlayMusicStream(nhacNen);
 
    
@@ -124,10 +125,13 @@ int main(void)
          if(!JUMP(&nhay, playerchay, &ani1, &mb2)){
             DUNGYEN(player, &ani1, &mb2,10);
         }
+
     
         
         
      EndMode2D();
+    Counter(&mb2);
+
         if(ani1.y >= 70.000f && nhay.sum_volume - 350.000f < 0 && nhay.counter /60 >= 5.00f){ 
             trangthai = 3;
         }
