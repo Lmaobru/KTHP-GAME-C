@@ -38,15 +38,22 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
     else{
 
     if(IsWindowFullscreen()){
-      mb2->toadox -= 100*GetFrameTime();
+      mb2->toadox -= 5*GetFrameTime();
       }
       else{
-        mb2->toadox -= 100*GetFrameTime();
+        mb2->toadox -= 5*GetFrameTime();
       }
 
     }
 
     mb2->toadox2 = mb2->toadox*mb2->tile + toado->x;
+}
+void fixed_bg(Texture bg, mb *mb2, Vector2 *toado){
+        Rectangle sourceRec = {0.0f, 0.0f , (float)bg.width, (float)bg.height};
+        Rectangle destRec = {0.0f ,0.0f, toado->x, toado->y};
+        Vector2 origin = {0.0f, 0.0f};
+
+        DrawTexturePro(bg, sourceRec, destRec, origin, 0.0f, WHITE);
 }
 
 
