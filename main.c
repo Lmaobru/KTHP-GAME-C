@@ -70,11 +70,10 @@ int main(void)
         cc1.x = ((float)GetScreenWidth() / 2.0f) - 288.f*mb2.tile;
         cc1.y = ((float)GetScreenHeight() / 2.0f);
         Camera2D camera = { 0 };
-        camera.target = (Vector2){ mb2.tile*( ani1.x), mb2.tile*(ani1.y) }; // Điểm camera nhìn vào
-        camera.offset = (Vector2){ cc1.x, cc1.y };       // Đưa target vào chính giữa màn hình
+        camera.target = (Vector2){ mb2.tile*( ani1.x), mb2.tile*(ani1.y) };
+        camera.offset = (Vector2){ cc1.x, cc1.y };       
         camera.rotation = 0.0f;
-        camera.zoom = 0.3f; // 1.0f = bình thường, 2.0f = phóng to gấp đôi
-
+        camera.zoom = 0.2f; 
        
         
         
@@ -125,14 +124,16 @@ int main(void)
          if(!JUMP(&nhay, playerchay, &ani1, &mb2)){
             DUNGYEN(player, &ani1, &mb2,10);
         }
+        
 
     
         
         
      EndMode2D();
+     DrawText(TextFormat("ban dang o do cao: %.4f", 70.0000f - ani1.y), 20*mb2.tile, 20*mb2.tile, 20, RED);
     Counter(&mb2);
 
-        if(ani1.y >= 70.000f && nhay.sum_volume - 350.000f < 0 && nhay.counter /60 >= 5.00f){ 
+        if(ani1.y >= 70.000f && nhay.sum_volume - 3500.000f < 0 && nhay.counter /60 >= 5.00f){ 
             trangthai = 3;
         }
 
@@ -144,11 +145,11 @@ int main(void)
         
       }
 
-        DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
-        DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
-        DrawText(TextFormat("toa do y: %.4f",  ani1.y), 650, 20, 20, RED);
-        DrawText(TextFormat("toa do x: %.4f",  ani1.x), 850, 20, 20, RED);
-        DrawText(TextFormat("State: %d", trangthai), 950, 50, 20, BLUE);
+        //DrawText(TextFormat("Volume: %.4f", nhay.sum_volume), 20, 20, 20, RED);
+        //DrawText(TextFormat("Volume2: %.4f",  nhay.counter/ 60), 250, 20, 20, RED);
+        
+        //DrawText(TextFormat("toa do x: %.4f",  ani1.x), 850, 20, 20, RED);
+        //DrawText(TextFormat("State: %d", trangthai), 950, 50, 20, BLUE);
       
        
     

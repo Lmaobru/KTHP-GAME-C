@@ -2,7 +2,7 @@
 #include "jump.h"
 
 void end(svl *nhay, mb *mb2, animation *ani1, Rectangle Button_Rep, int* a){
-    if(nhay->counter /60 >= 5.00f && ani1->y >= 70.000f && nhay->sum_volume - 350.000f < 0){
+    if(nhay->counter /60 >= 5.00f && ani1->y >= 70.000f && nhay->sum_volume - 3500.000f < 0){
         ClearBackground(PINK);
         DrawRectangleRec(Button_Rep, BLUE);
         DrawText("RESET", (268.0f * mb2->tile), (141.0f * mb2->tile), (12.0f * mb2->tile), WHITE);
@@ -24,7 +24,8 @@ void end(svl *nhay, mb *mb2, animation *ani1, Rectangle Button_Rep, int* a){
         mb2->van_toc = 0.f;
         mb2->toadox = 0.0f;
         mb2->dieukien = ani1->x;
-
+        mb2->counter = 1;
+        mb2->counter2 = 0;
     }
 
 }

@@ -13,6 +13,7 @@ struct movedback{
     float dieukien;
     int counter;
     float counter2;
+    float coppy;
 
 
 };

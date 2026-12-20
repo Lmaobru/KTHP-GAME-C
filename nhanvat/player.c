@@ -50,6 +50,9 @@ void CHAYPHAI(Texture bg, animation *ani1, mb *mb2, int soluongsprite,int a){
      }
      else if( a == 1){
           ani1->y += 4.8000f;
+          if (ani1->y > 70.0f) {
+            ani1->y = 70.0f; 
+          }
           ani1->x += 4.0000f;
      }
      Rectangle sourceRec = {ani1->trangthai, 0.0f, (float)bg.width / 6, (float)bg.height};

@@ -30,12 +30,19 @@ void updateback(Texture bg,mb *mb2, Vector2 *toado){
         toado->x = (float)bg.width * mb2->tile;
         toado->y = (float)bg.height * mb2->tile;
 
-        if(mb2->van_toc < Vmax && mb2->dieukien > 10){
+        if(mb2->van_toc < Vmax && mb2->dieukien > 10 && mb2->coppy - 3500.f > 0){
           mb2->van_toc += (mb2->gia_toc*GetFrameTime());
+             if(mb2->van_toc >= Vmax){
+               mb2->van_toc = Vmax;
+              } 
         }
-        else if(mb2->van_toc >= Vmax){
-           mb2->van_toc = Vmax;
-        } 
+        else if(mb2->van_toc > 0 && mb2->dieukien > 10 && mb2->coppy - 3500.f < 0){
+          mb2->van_toc -= (mb2->gia_toc*GetFrameTime());
+              if(mb2->van_toc <= 10){
+               mb2->van_toc = 10 ;
+              } 
+        }
+        
 
     if (IsKeyPressed(KEY_SPACE)) {
         ToggleFullscreen();
